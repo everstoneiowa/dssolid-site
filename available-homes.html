@@ -146,6 +146,8 @@
   .listing__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .listing:hover .listing__media img{transform:scale(1.04)}
   .listing__status{position:absolute;top:16px;left:16px;background:var(--brass);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;z-index:2}
+  .listing__status--pending{background:var(--ink)}
+  .listing--pending .listing__media img{filter:saturate(.75)}
   .listing__body{padding:clamp(26px,3vw,40px);display:flex;flex-direction:column}
   .listing__price{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,42px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
   .listing__addr{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--stone);margin-top:12px;text-transform:uppercase}
@@ -310,11 +312,11 @@
       <!-- PINNED 1: always stays at the top -->
       <article class="listing reveal" data-community="pine-lake">
         <div class="listing__media">
-          <span class="listing__status">New construction</span>
+          <span class="listing__status">New price</span>
           <img src="1603-ne-19th-st.webp" alt="1603 NE 19th St, Ankeny, exterior" loading="lazy">
         </div>
         <div class="listing__body">
-          <div class="listing__price">$950,000</div>
+          <div class="listing__price">$925,000</div>
           <div class="listing__addr">1603 NE 19th St, Ankeny, IA 50021</div>
           <div class="listing__specs">
             <div class="lspec"><span class="v">6</span><span class="k">Beds</span></div>
@@ -338,9 +340,9 @@
       </article>
 
       <!-- PINNED 2: always stays second -->
-      <article class="listing reveal" data-community="pine-lake">
+      <article class="listing listing--pending reveal" data-community="pine-lake" data-status="pending">
         <div class="listing__media">
-          <span class="listing__status">New construction</span>
+          <span class="listing__status listing__status--pending">Under contract</span>
           <!-- Photo from the Zillow listing. To self-host, save the photo and use src="1611-ne-threshold.webp" -->
           <img src="https://photos.zillowstatic.com/fp/5ebc7aea27085eb71f8e93156c6f9f9d-cc_ft_1536.jpg" alt="1611 NE Threshold Dr, Ankeny, exterior" loading="lazy">
         </div>
@@ -369,6 +371,37 @@
       </article>
 
       <!-- ===== NEW LISTINGS GO BELOW THIS LINE (newest first) ===== -->
+
+      <!-- LISTING -->
+      <article class="listing reveal" data-community="pine-lake">
+        <div class="listing__media">
+          <span class="listing__status">New construction</span>
+          <!-- Photo from the Zillow listing; falls back to the self-hosted 1613-ne-24th-st.webp if Zillow's link changes -->
+          <img src="https://photos.zillowstatic.com/fp/d989e30d8bc47c517deaba5fa73232ca-cc_ft_1536.jpg" onerror="this.onerror=null;this.src='1613-ne-24th-st.webp'" alt="1613 NE 24th St, Ankeny, exterior" loading="lazy">
+        </div>
+        <div class="listing__body">
+          <div class="listing__price">$549,900</div>
+          <div class="listing__addr">1613 NE 24th St, Ankeny, IA 50021</div>
+          <div class="listing__specs">
+            <div class="lspec"><span class="v">5</span><span class="k">Beds</span></div>
+            <div class="lspec"><span class="v">3</span><span class="k">Baths</span></div>
+            <div class="lspec"><span class="v">1,563</span><span class="k">Sq Ft Main</span></div>
+            <div class="lspec"><span class="v">3</span><span class="k">Car Garage</span></div>
+          </div>
+          <p class="listing__desc">A walkout ranch with 5 bedrooms and 3 baths, with 1,563 square feet on the main level plus 1,251 finished square feet in the walkout lower level, over 2,800 square feet in all. Three bedrooms on the main floor, a formal dining room, main-level laundry, two fireplaces, a wet bar downstairs, and a covered deck out back. Minutes from Costco, Heritage Park, and the interstate.</p>
+          <div class="tags">
+            <span class="tag2">Ranch</span>
+            <span class="tag2">Walkout lot</span>
+            <span class="tag2">~2,814 finished sq ft</span>
+            <span class="tag2">2 fireplaces</span>
+            <span class="tag2">Built 2026</span>
+          </div>
+          <div class="listing__foot">
+            <a class="btn" href="https://www.zillow.com/homedetails/1613-NE-24th-St-Ankeny-IA-50021/457247142_zpid/" target="_blank" rel="noopener">View on Zillow <span class="arr">→</span></a>
+            <span class="listing__mls">MLS #751555 · RE/MAX Precision</span>
+          </div>
+        </div>
+      </article>
 
       <!-- LISTING -->
       <article class="listing reveal" data-community="pine-lake">
@@ -519,10 +552,10 @@
     homeCards.forEach(l=>{
       const match = c === 'all' || l.dataset.community === c;
       l.style.display = match ? '' : 'none';
-      if(match) shown++;
+      if(match && l.dataset.status !== 'pending') shown++;
     });
     homeCount.innerHTML = '<b>' + shown + '</b> home' + (shown===1?'':'s') + ' available';
-    const empty = shown === 0;
+    const empty = !homeCards.some(l=>l.style.display !== 'none');
     emptyState.style.display = empty ? '' : 'none';
     listingsWrap.style.display = empty ? 'none' : '';
     if(discEl) discEl.style.display = empty ? 'none' : '';
@@ -554,13 +587,16 @@
 
   // satellite map with home pins
   const HOMES = [
+    { lat:41.75163, lng:-93.5705, pin:"$549.9K", price:"$549,900", beds:5, baths:3, sqft:"1,563", address:"1613 NE 24th St", area:"Ankeny, IA 50021",
+      zillow:"https://www.zillow.com/homedetails/1613-NE-24th-St-Ankeny-IA-50021/457247142_zpid/",
+      img:"1613-ne-24th-st.webp" },
     { lat:41.750784, lng:-93.570604, pin:"$549.9K", price:"$549,900", beds:5, baths:3, sqft:"1,561", address:"1615 NE Threshold Dr", area:"Ankeny, IA 50021",
       zillow:"https://www.zillow.com/homedetails/1615-NE-Threshold-Dr-Ankeny-IA-50021/457240001_zpid/",
       img:"https://d36xftgacqn2p.cloudfront.net/listingphotos188/749343-1.jpg?v=1789563941" },
-    { lat:41.74998, lng:-93.571126, pin:"$549.9K", price:"$549,900", beds:5, baths:3, sqft:"1,585", address:"1611 NE Threshold Dr", area:"Ankeny, IA 50021",
+    { lat:41.74998, lng:-93.571126, pin:"Under contract", price:"Under contract", beds:5, baths:3, sqft:"1,585", address:"1611 NE Threshold Dr", area:"Ankeny, IA 50021",
       zillow:"https://www.zillow.com/homedetails/1611-NE-Threshold-Dr-Ankeny-IA-50021/457239942_zpid/",
       img:"https://photos.zillowstatic.com/fp/5ebc7aea27085eb71f8e93156c6f9f9d-cc_ft_1536.jpg" },
-    { lat:41.747646, lng:-93.570724, pin:"$950K", price:"$950,000", beds:6, baths:5, sqft:"3,718", address:"1603 NE 19th St", area:"Ankeny, IA 50021",
+    { lat:41.747646, lng:-93.570724, pin:"$925K", price:"$925,000", beds:6, baths:5, sqft:"3,718", address:"1603 NE 19th St", area:"Ankeny, IA 50021",
       zillow:"https://www.zillow.com/homedetails/1603-NE-19th-St-Ankeny-IA-50021/460849328_zpid/",
       img:"1603-ne-19th-st.webp" }
   ];
