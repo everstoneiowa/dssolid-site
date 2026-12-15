@@ -71,14 +71,12 @@ p{color:var(--text);line-height:1.65;text-wrap:pretty}
 .brand,.brand img{display:block;width:124px}
 .brand{flex-shrink:0}
 .main-nav,.head-actions{display:flex;align-items:center;gap:clamp(1.35rem,2.55vw,3.5rem);white-space:nowrap}
-.main-nav{margin-left:3vw}
+.main-nav{margin-left:0}
 .main-nav a{font-size:1rem;font-weight:700;padding:12px 0;position:relative;letter-spacing:-.012em}
 .main-nav a::after{content:"";background:var(--accent);position:absolute;bottom:3px;left:0;right:0;height:2px;transform:scaleX(0);transition:transform .2s}
 .main-nav :is([aria-current],:hover)::after{transform:scaleX(1)}
 .head-actions{gap:clamp(1rem,1.85vw,2rem)}
 .head-actions .btn{min-height:46px;padding-inline:1.6rem}
-.head-actions .phone{font-size:1rem;letter-spacing:-.01em}
-.head-actions .phone svg{width:18px;height:18px;stroke-width:1.9}
 .menu-open,.menu-close{display:none;border:0}
 .mobile{border:none;padding:0;width:100%;max-width:none;margin:0;color:var(--ink);max-height:95svh}
 .mobile::backdrop{background:#14121077}
@@ -321,7 +319,7 @@ textarea{resize:vertical;min-height:7.25rem;line-height:1.55}
 @media(max-width:1240px){
  :root{--gutter:4.8vw;--header:82px}
  .main-nav{margin:0;gap:1.45rem}
- .main-nav a,.head-actions .phone{font-size:.94rem}
+ .main-nav a{font-size:.94rem}
  .brand,.brand img{width:114px}
  .head-actions .btn{padding-inline:1.35rem}
  .head-actions{gap:1.15rem}
@@ -423,9 +421,6 @@ textarea{resize:vertical;min-height:7.25rem;line-height:1.55}
  .mast-inner{gap:10px}
  .brand,.brand img{width:99px}
  .head-actions{gap:.65rem}
- .head-actions .phone{height:44px;width:36px}
- .head-actions .phone svg{width:20px;height:20px}
- .head-actions .phone span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .head-actions .btn{font-size:.875rem;min-height:42px;padding:.67rem 1.04rem}
  .menu-open,.menu-close{margin-right:-.6rem}
  .eyebrow,.hero .eyebrow{font-size:.75rem;letter-spacing:.115em;gap:.67rem;margin-bottom:1rem}
@@ -518,7 +513,6 @@ textarea{resize:vertical;min-height:7.25rem;line-height:1.55}
  .menu-bottom{overflow-wrap:anywhere}
  .foot-contact a,.footer-main>*{min-width:0;max-width:100%}
  .footer-main{grid-template-columns:minmax(0,1fr)}
- .head-actions .phone{width:34px}
  .head-actions .btn{padding-inline:.85rem}
  .brand,.brand img{width:89px}
  .hero .eyebrow{letter-spacing:.05em}.hero .eyebrow::before{display:none}
